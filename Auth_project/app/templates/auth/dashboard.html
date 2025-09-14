@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .dashboard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .dashboard-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .dashboard-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .dashboard-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 2px;
+  }
+
+  .dashboard-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .welcome-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    padding: 3rem;
+    margin-bottom: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  }
+
+  .user-avatar {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .user-avatar i {
+    font-size: 3rem;
+    color: white;
+  }
+
+  .welcome-message {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .user-role {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .action-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .action-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+  }
+
+  .action-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #059669 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: var(--shadow-md);
+  }
+
+  .action-icon i {
+    font-size: 2rem;
+    color: white;
+  }
+
+  .action-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .action-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .btn-action {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: white;
+    text-decoration: none;
+  }
+
+  .logout-section {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .btn-logout {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-logout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-logout:hover::before {
+    left: 100%;
+  }
+
+  .btn-logout:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-logout:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-container {
+      padding: 0 1rem;
+    }
+    
+    .dashboard-title {
+      font-size: 2rem;
+    }
+    
+    .welcome-card {
+      padding: 2rem;
+    }
+    
+    .user-avatar {
+      width: 100px;
+      height: 100px;
+    }
+    
+    .user-avatar i {
+      font-size: 2.5rem;
+    }
+    
+    .welcome-message {
+      font-size: 1.5rem;
+    }
+    
+    .quick-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">Dashboard</h1>
+    <p class="dashboard-subtitle">Welcome to your IPL Auction control panel</p>
+  </div>
+
+  <div class="welcome-card">
+    <div class="user-avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <h2 class="welcome-message">Welcome back, {{ request.user.username }}!</h2>
+    <p class="user-role">IPL Auction Participant</p>
+    
+    <div class="quick-actions">
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-gavel"></i>
+        </div>
+        <h3 class="action-title">Join Auction</h3>
+        <p class="action-description">Participate in live player auctions and place your bids</p>
+        <a href="{% url 'login' %}" class="btn-action">Start Bidding</a>
+      </div>
+
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-newspaper"></i>
+        </div>
+        <h3 class="action-title">Latest News</h3>
+        <p class="action-description">Stay updated with auction news and announcements</p>
+        <a href="{% url 'news' %}" class="btn-action">Read News</a>
+      </div>
+
+      <div class="action-card">
+        <div class="action-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3 class="action-title">Team Info</h3>
+        <p class="action-description">View your team composition and budget details</p>
+        <a href="{% url 'teaminfo' %}" class="btn-action">View Team</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="logout-section">
+    <a href="{% url 'logout' %}" class="btn-logout">
+      <i class="fas fa-sign-out-alt me-2"></i>Logout
+    </a>
+  </div>
+</div>
+
+{% endblock %}

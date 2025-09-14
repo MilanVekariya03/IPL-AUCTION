@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .sold-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .sold-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .sold-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .sold-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+    border-radius: 2px;
+  }
+
+  .sold-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .sold-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .sold-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .sold-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #059669 100%);
+  }
+
+  .sold-header-section {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #bbf7d0;
+  }
+
+  .sold-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #059669 100%);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+  }
+
+  .sold-player-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .sold-player-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-color);
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+    margin: 0 auto 1rem auto;
+    display: block;
+  }
+
+  .sold-details {
+    padding: 2rem;
+    background: #f8fafc;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .detail-value {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+  }
+
+  .price-highlight {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .team-highlight {
+    color: var(--primary-color);
+    font-weight: 700;
+  }
+
+  .action-section {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .btn-next {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-next::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-next:hover::before {
+    left: 100%;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-next:active {
+    transform: translateY(0);
+  }
+
+  .celebration-animation {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .celebration-icon {
+    font-size: 4rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .no-sold-players {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .no-sold-icon {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .no-sold-text {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .sold-container {
+      padding: 0 1rem;
+    }
+    
+    .sold-title {
+      font-size: 2rem;
+    }
+    
+    .sold-header-section, .sold-details {
+      padding: 1.5rem;
+    }
+    
+    .sold-player-name {
+      font-size: 1.5rem;
+    }
+    
+    .sold-player-image {
+      width: 100px;
+      height: 100px;
+    }
+  }
+</style>
+
+<div class="sold-container">
+  <div class="sold-header">
+    <h1 class="sold-title" style="color: var(--secondary-color);">Player Sold!</h1>
+    <p class="sold-subtitle" style="color: var(--accent-color);">Congratulations! This player has been successfully auctioned</p>
+  </div>
+
+  {% if sold_players %}
+    <div class="celebration-animation">
+      <div class="celebration-icon">
+        <i class="fas fa-trophy"></i>
+      </div>
+    </div>
+
+    <div class="sold-card">
+      <div class="sold-header-section">
+        <div class="sold-badge">Sold Successfully</div>
+        <img src="{{ sold_players.image.url }}" alt="{{ sold_players.name }}" class="sold-player-image">
+        <h2 class="sold-player-name">{{ sold_players.name }}</h2>
+      </div>
+      
+      <div class="sold-details">
+        <div class="detail-row">
+          <span class="detail-label">Sold To</span>
+          <span class="detail-value team-highlight">{{ sold_players.c_team }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Final Price</span>
+          <span class="detail-value price-highlight">₹{{ sold_players.sold_price }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-section">
+      <a href="{% url 'next_player' %}" class="btn-next">
+        <i class="fas fa-arrow-right me-2"></i>Next Player
+      </a>
+    </div>
+
+  {% else %}
+    <div class="no-sold-players">
+      <div class="no-sold-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <h3 class="sold-title">No Players Sold Yet</h3>
+      <p class="no-sold-text">The auction is still in progress. Players will appear here once they are sold.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,523 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .news-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .news-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .news-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .news-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 2px;
+  }
+
+  .news-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .news-grid {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .news-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+  }
+
+  .news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .news-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+  }
+
+  .news-card-header {
+    padding: 2rem 2rem 1.5rem 2rem;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-bottom: 1px solid #fbbf24;
+  }
+
+  .news-headline {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .news-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a16207;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .news-date i {
+    font-size: 0.8rem;
+  }
+
+  .news-body {
+    padding: 1.5rem 2rem 2rem 2rem;
+  }
+
+  .news-description {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  .no-news-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .no-news-icon {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .no-news-text {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .action-section {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .btn-auction {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-auction::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-auction:hover::before {
+    left: 100%;
+  }
+
+  .btn-auction:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-auction:active {
+    transform: translateY(0);
+  }
+
+  .news-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 768px) {
+    .news-container {
+      padding: 0 1rem;
+    }
+    
+    .news-title {
+      font-size: 2rem;
+    }
+    
+    .news-card-header, .news-body {
+      padding: 1.5rem;
+    }
+    
+    .news-headline {
+      font-size: 1.3rem;
+    }
+    
+    .news-stats {
+      gap: 1rem;
+    }
+    
+    .stat-item {
+      padding: 0.75rem 1rem;
+    }
+    
+    .stat-number {
+      font-size: 1.5rem;
+    }
+  }
+
+  .news-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--border-color);
+    background: white;
+    color: var(--text-secondary);
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .news-search {
+    max-width: 400px;
+    margin: 0 auto 2rem auto;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+  }
+
+  .clear-search:hover {
+    color: var(--primary-color);
+  }
+
+  .search-results-summary {
+    animation: fadeInUp 0.5s ease;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .search-no-results {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin: 2rem 0;
+  }
+</style>
+
+<div class="news-container">
+  <div class="news-header">
+    <h1 class="news-title">Latest News & Updates</h1>
+    <p class="news-subtitle" style="color: var(--accent-color);">Stay informed about the latest IPL Auction developments</p>
+  </div>
+
+  {% if news %}
+    <div class="news-stats">
+      <div class="stat-item">
+        <div class="stat-number">{{ news|length }}</div>
+        <div class="stat-label">Total Articles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">{{ news|length }}</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Updates</div>
+      </div>
+    </div>
+
+    <form method="GET" action="" class="news-search">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" 
+             class="search-input" 
+             name="search" 
+             placeholder="Search news articles by headline..." 
+             value="{{ search_query }}"
+             id="newsSearch">
+      <button type="submit" style="display: none;">Search</button>
+      {% if search_query %}
+        <a href="{% url 'news' %}" class="clear-search" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">
+          <i class="fas fa-times"></i> Clear
+        </a>
+      {% endif %}
+    </form>
+
+    {% if search_query %}
+      <div class="search-results-summary" style="text-align: center; margin-bottom: 2rem; padding: 1rem; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 16px; border: 1px solid #bae6fd;">
+        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+          <i class="fas fa-search"></i> Search Results
+        </h3>
+        <p style="color: var(--text-secondary); margin: 0;">
+          Found <strong>{{ total_results }}</strong> article{{ total_results|pluralize }} for "<strong>{{ search_query }}</strong>"
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="news-filters">
+      <button class="filter-btn active" data-filter="all">All News</button>
+    </div>
+
+         {% if search_query and total_results == 0 %}
+       <!-- Show simple message for search with no results -->
+       <div class="search-no-results">
+         <i class="fas fa-search" style="font-size: 2rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+         <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">News Not Found</h3>
+         <p style="color: var(--text-secondary); margin: 0;">No news articles found for "<strong>{{ search_query }}</strong>". Try a different search term.</p>
+       </div>
+     {% elif news %}
+       <div class="news-grid" id="newsGrid">
+         {% for news_item in news %}
+           <div class="news-card" data-category="news">
+             <div class="news-card-header">
+               <h2 class="news-headline">{{ news_item.headline }}</h2>
+               {% if news_item.date %}
+                 <div class="news-date">
+                   <i class="fas fa-calendar-alt"></i>
+                   {{ news_item.date }}
+                 </div>
+               {% endif %}
+             </div>
+             <div class="news-body">
+               <p class="news-description">{{ news_item.desciption }}</p>
+             </div>
+           </div>
+         {% endfor %}
+       </div>
+     {% endif %}
+  {% else %}
+    <!-- Show big message when there are no news articles at all -->
+    <div class="news-stats">
+      <div class="stat-item">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Total Articles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">0</div>
+        <div class="stat-label">This Month</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Updates</div>
+      </div>
+    </div>
+    <form method="GET" action="" class="news-search">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" 
+             class="search-input" 
+             name="search" 
+             placeholder="Search news articles by headline..." 
+             value="{{ search_query }}"
+             id="newsSearch">
+      <button type="submit" style="display: none;">Search</button>
+      {% if search_query %}
+        <a href="{% url 'news' %}" class="clear-search" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;">
+          <i class="fas fa-times"></i> Clear
+        </a>
+      {% endif %}
+    </form>
+    <div style="display: flex; justify-content: center; align-items: center; margin: 2rem 0;">
+      <div style="border: 2px solid var(--accent-color); border-radius: 16px; padding: 2rem 2.5rem; background: #fff; box-shadow: var(--shadow-md); max-width: 400px; width: 100%;">
+        <div style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;">
+          <i class="fas fa-newspaper"></i>
+        </div>
+        <div style="font-size: 1.2rem; color: var(--text-secondary); font-weight: 500;">
+          No news available at the moment.
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="action-section">
+    <a href="{% url 'auction' %}" class="btn-auction">
+      <i class="fas fa-gavel me-2"></i>Go to Auction
+    </a>
+  </div>
+</div>
+
+<script>
+  // News search functionality - now works with backend search
+  document.getElementById('newsSearch').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      this.form.submit();
+    }
+  });
+
+  // Auto-submit search after user stops typing (debounced)
+  let searchTimeout;
+  document.getElementById('newsSearch').addEventListener('input', function(e) {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      if (e.target.value.length >= 2 || e.target.value.length === 0) {
+        this.form.submit();
+      }
+    }, 500);
+  });
+
+  // News filter functionality
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Remove active class from all buttons
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      // Add active class to clicked button
+      this.classList.add('active');
+      
+      const filter = this.dataset.filter;
+      const newsCards = document.querySelectorAll('.news-card');
+      
+      newsCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Add smooth animations to news cards
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  // Observe all news cards
+  document.querySelectorAll('.news-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(card);
+  });
+</script>
+
+{% endblock %}

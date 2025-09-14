@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .unsold-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .unsold-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .unsold-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ef4444;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .unsold-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border-radius: 2px;
+  }
+
+  .unsold-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .unsold-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .unsold-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .unsold-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  }
+
+  .unsold-header-section {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #fecaca;
+  }
+
+  .unsold-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+  }
+
+  .unsold-player-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .unsold-player-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #ef4444;
+    box-shadow: var(--shadow-lg);
+    object-fit: cover;
+    margin: 0 auto 1rem auto;
+    display: block;
+  }
+
+  .unsold-details {
+    padding: 2rem;
+    background: #f8fafc;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .detail-value {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+  }
+
+  .price-highlight {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .style-highlight {
+    color: var(--primary-color);
+    font-weight: 700;
+  }
+
+  .team-highlight {
+    color: var(--accent-color);
+    font-weight: 700;
+  }
+
+  .action-section {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .btn-next {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-next::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-next:hover::before {
+    left: 100%;
+  }
+
+  .btn-next:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-next:active {
+    transform: translateY(0);
+  }
+
+  .unsold-notice {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 16px;
+    border: 1px solid #fbbf24;
+  }
+
+  .unsold-notice-icon {
+    font-size: 2rem;
+    color: #92400e;
+    margin-bottom: 0.5rem;
+  }
+
+  .unsold-notice-text {
+    color: #92400e;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .no-unsold-players {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .no-unsold-icon {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .no-unsold-text {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .unsold-container {
+      padding: 0 1rem;
+    }
+    
+    .unsold-title {
+      font-size: 2rem;
+    }
+    
+    .unsold-header-section, .unsold-details {
+      padding: 1.5rem;
+    }
+    
+    .unsold-player-name {
+      font-size: 1.5rem;
+    }
+    
+    .unsold-player-image {
+      width: 100px;
+      height: 100px;
+    }
+  }
+</style>
+
+<div class="unsold-container">
+  <div class="unsold-header">
+    <h1 class="unsold-title" style="color: var(--secondary-color);">Player Unsold</h1>
+    <p class="unsold-subtitle" style="color: var(--accent-color);"  >This player did not meet the reserve price</p>
+  </div>
+
+  {% if unsold_players %}
+    <div class="unsold-notice">
+      <div class="unsold-notice-icon">
+        <i class="fas fa-info-circle"></i>
+      </div>
+      <p class="unsold-notice-text">The player did not receive any bids above the base price</p>
+    </div>
+
+    <div class="unsold-card">
+      <div class="unsold-header-section">
+        <div class="unsold-badge">Unsold</div>
+        <img src="{{ unsold_players.image.url }}" alt="{{ unsold_players.name }}" class="unsold-player-image">
+        <h2 class="unsold-player-name">{{ unsold_players.name }}</h2>
+      </div>
+      
+      <div class="unsold-details">
+        <div class="detail-row">
+          <span class="detail-label">Playing Style</span>
+          <span class="detail-value style-highlight">{{ unsold_players.style }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Current Team</span>
+          <span class="detail-value team-highlight">{{ unsold_players.team }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Base Price</span>
+          <span class="detail-value price-highlight">₹{{ unsold_players.base_price }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-section">
+      <a href="{% url 'next_player' %}" class="btn-next">
+        <i class="fas fa-arrow-right me-2"></i>Next Player
+      </a>
+    </div>
+
+  {% else %}
+    <div class="no-unsold-players">
+      <div class="no-unsold-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <h3 class="unsold-title">No Unsold Players</h3>
+      <p class="no-unsold-text">All players have been successfully auctioned or are still in the bidding process.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,431 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+  .auth-container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  }
+
+  .auth-header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem 2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+
+  .auth-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .auth-icon i {
+    font-size: 2rem;
+    color: white;
+  }
+
+  .auth-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .auth-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .auth-body {
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .form-control::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+  }
+
+  .input-group {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .input-with-icon {
+    padding-left: 3rem;
+  }
+
+  .error-message {
+    color: #ef4444;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .error-message i {
+    font-size: 0.8rem;
+  }
+
+  .alert {
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: none;
+    font-weight: 500;
+  }
+
+  .alert-danger {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  .alert-success {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .btn-auth {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-auth::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-auth:hover::before {
+    left: 100%;
+  }
+
+  .btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-auth:active {
+    transform: translateY(0);
+  }
+
+  .auth-footer {
+    text-align: center;
+    padding: 1.5rem 2rem 2rem 2rem;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .auth-links {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .auth-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .auth-links a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+  }
+
+  .divider {
+    margin: 0 0.5rem;
+    color: var(--text-secondary);
+  }
+
+  .loading-spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 0.5rem;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .btn-auth.loading .loading-spinner {
+    display: inline-block;
+  }
+
+  .btn-auth.loading {
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    .auth-container {
+      padding: 1rem;
+    }
+    
+    .auth-header, .auth-body, .auth-footer {
+      padding: 1.5rem;
+    }
+    
+    .auth-title {
+      font-size: 1.8rem;
+    }
+    
+    .auth-icon {
+      width: 60px;
+      height: 60px;
+    }
+    
+    .auth-icon i {
+      font-size: 1.5rem;
+    }
+  }
+
+  .floating-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .shape {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .shape:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .shape:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+  }
+
+  .shape:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+</style>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="floating-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    
+    <div class="auth-header">
+      <div class="auth-icon">
+        <i class="fas fa-user-lock"></i>
+      </div>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to your IPL Auction account</p>
+    </div>
+
+          <div class="auth-body">
+        {% if request.GET.registered %}
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle me-2"></i>
+            Account created successfully! Please log in with your credentials.
+          </div>
+        {% endif %}
+        
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            {{ form.non_field_errors.as_ul }}
+          </div>
+        {% endif %}
+
+      <form method="post" action="{% url 'login' %}" id="loginForm">
+        {% csrf_token %}
+        
+        <div class="form-group">
+          <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+          <div class="input-group">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" 
+                   class="form-control input-with-icon" 
+                   name="{{ form.username.name }}" 
+                   id="{{ form.username.id_for_label }}" 
+                   value="{{ form.username.value|default:'' }}" 
+                   placeholder="Enter your username" 
+                   autocomplete="username" 
+                   required>
+          </div>
+          {% if form.username.errors %}
+            <div class="error-message">
+              <i class="fas fa-exclamation-circle"></i>
+              {{ form.username.errors.0 }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" 
+                   class="form-control input-with-icon" 
+                   name="{{ form.password.name }}" 
+                   id="{{ form.password.id_for_label }}" 
+                   value="{{ form.password.value|default:'' }}" 
+                   placeholder="Enter your password" 
+                   autocomplete="current-password" 
+                   required>
+          </div>
+          {% if form.password.errors %}
+            <div class="error-message">
+              <i class="fas fa-exclamation-circle"></i>
+              {{ form.password.errors.0 }}
+            </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn-auth" id="loginBtn">
+          <span class="loading-spinner"></span>
+          <span class="btn-text">Sign In</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      <div class="auth-links">
+        <span>Welcome to IPL Auction Portal</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const btn = document.getElementById('loginBtn');
+    const btnText = btn.querySelector('.btn-text');
+    
+    btn.classList.add('loading');
+    btnText.textContent = 'Signing In...';
+  });
+</script>
+
+{% endblock %}
